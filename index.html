@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inscripción Torneo - Clash Royale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <img src="clash-royal.jpeg" alt="Clash Royale" class="logo" loading="lazy" />
+      <h1 class="title">Torneo Royale - Inscríbete</h1>
+      <p class="subtitle">¡Demuestra tu habilidad en la arena y gana fabulosos premios!</p>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="card intro-card">
+      <h2>Bienvenido al Torneo Royale</h2>
+      <p>Participa en nuestro Torneo Royale semanal: enfrenta a otros jugadores en partidas 1v1 y demuestra tus mejores mazos. Inscripciones abiertas hasta 24 horas antes del inicio.</p>
+      <div class="features">
+        <div>
+          <h3>¿Cómo participar?</h3>
+          <p>Rellena el formulario con tu nombre, tag y nivel de trofeos. Apoya a tu clan y prepárate para las rondas eliminatorias.</p>
+        </div>
+        <div>
+          <h3>Formato</h3>
+          <p>El torneo es eliminación simple en rondas de Best-of-1, semifinales y final Best-of-3. Revisa las reglas antes de jugar.</p>
+        </div>
+        <div>
+          <h3>Premios</h3>
+          <p>1° lugar: gemas y reconocimiento en el canal. 2° y 3° lugar: premios secundarios.</p>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <h4>Consejos rápidos</h4>
+        <ul>
+          <li>Comprueba la hora de inicio y conéctate 10 minutos antes.</li>
+          <li>Usa mazos balanceados y adapta tu estrategia según el rival.</li>
+          <li>Respeta las normas: juego limpio o descalificación.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <h2>Inscríbete ahora</h2>
+      <form id="inscripcion" class="form" onsubmit="handleSubmit(event)">
+        <label>Nombre completo
+          <input type="text" name="nombre" required placeholder="P. ej. Juan Pérez">
+        </label>
+
+        <label>Tag de jugador
+          <input type="text" name="tag" required placeholder="#ABCD12">
+        </label>
+
+        <label>Nivel de trofeos
+          <input type="number" name="trofeos" min="0" required placeholder="Ej. 4200">
+        </label>
+
+        <label>Clan / Equipo (opcional)
+          <input type="text" name="clan" placeholder="Nombre del clan">
+        </label>
+
+        <label>Medio de contacto
+          <input type="text" name="contacto" placeholder="WhatsApp / Discord">
+        </label>
+
+        <div class="form-row">
+          <button type="submit" class="btn primary">Enviar inscripción</button>
+          <button type="button" class="btn ghost" onclick="resetForm()">Limpiar</button>
+        </div>
+      </form>
+
+      <p class="note">Nota: este formulario es de ejemplo. Para recibir inscripciones reales, conecta el formulario a un backend (Google Forms, Firebase, o tu propio servidor).</p>
+    </section>
+
+    <section class="card rules-card">
+      <h2>Reglas del torneo</h2>
+      <p>Lee atentamente las reglas antes de inscribirte. Las violaciones pueden llevar a sanciones.</p>
+      <ol>
+        <li>Formato: 1v1 eliminación simple.</li>
+        <li>Rondas: Mejor de 3 para semifinales y final.</li>
+        <li>Comportamiento: Cero tolerancia a trampas o insultos.</li>
+        <li>Horarios: Llegar 15 minutos antes del inicio.</li>
+        <li>Premios: 1° lugar — gemas y reconocimiento.</li>
+      </ol>
+      <p style="margin-top:8px;font-size:13px;color:#555;">Si tienes dudas, contacta a los organizadores por WhatsApp o Discord.</p>
+    </section>
+
+    <section class="card poster-card">
+      <h2>Poster del torneo</h2>
+      <div class="poster">
+        <div class="poster-overlay">
+          <h3>Gran Torneo Royale</h3>
+          <p>Sábado 20 de Diciembre • 18:00</p>
+          <p class="small">Inscríbete y compite en la arena</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Organizado por <strong>TuNombre</strong> — Contacto: <a href="#">WhatsApp / Discord</a></p>
+      <p class="credits">Diseño inspirado en los colores y estilo de Clash Royale. Asegúrate de respetar la marca del juego en usos públicos.</p>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      alert('Inscripción recibida:\n' + JSON.stringify(data, null, 2));
+      form.reset();
+    }
+    function resetForm(){
+      document.getElementById('inscripcion').reset();
+    }
+  </script>
+</body>
+</html>
